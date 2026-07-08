@@ -1,0 +1,154 @@
+.pdf-viewer-container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.toggle-selection-button {
+  margin-bottom: 20px;
+}
+
+.pdf-viewer-wrapper {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.pdf-viewer {
+  position: relative;
+  height: 750px;
+  width: 550px;
+  border: 1px solid #ddd;
+  overflow: hidden;
+}
+
+.selection-rect {
+  position: absolute;
+  border: 2px dotted blue;
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.top-shade,
+.bottom-shade,
+.left-shade,
+.right-shade {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.border-overlay {
+  border: 2px solid red;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.selection-output {
+  padding: 20px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.selected-image {
+  max-width: 100%;
+  height: auto;
+}
+
+.context-menu {
+  position: absolute;
+  background-color: white;
+  border: 1px solid #ccc;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.context-menu-option {
+  display: block;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.context-menu-option:hover {
+  background-color: #f0f0f0;
+}
+
+.result-text {
+  margin-top: 20px;
+}
+
+.input-form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-form input {
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.input-form button {
+  padding: 10px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.input-form button:hover {
+  background-color: #0056b3;
+}
+
+.rpv-toolbar__center {
+  flex-grow: 0 !important;
+}
+
+
+.rpv-core__inner-page {
+  background-color: #e4e4e4 !important;
+}
+
+.cursor-plus {
+  cursor: crosshair;
+}
+
+.dimension {
+  position: "relative";
+  height: "100vh" !important;
+}
+
+
+.responsiveWidth {
+  width: 100%;
+}
+
+@media (min-width: 768px) and (max-width: 1000px) {
+  .responsiveWidth {
+    width: 490px;
+  }
+}
+
+
+@media (max-width: 450px) {
+  .toolbarHeight {
+    min-height: 200px;
+  }
+}
+
+.scroll-disabled {
+  overflow: hidden;
+}

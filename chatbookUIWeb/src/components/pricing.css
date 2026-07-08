@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: #f7fdff;
+    color: #444;
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+}
+
+/* .header {
+    background-color: #635BFF;
+    padding: 20px;
+    text-align: center;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.btn {
+    background-color: #FFCC48;
+    color: #333;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #FFB500;
+}
+
+.pricing-section {
+    max-width: 900px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+.pricing-header h1 {
+    color: #333;
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.pricing-header p {
+    color: #777;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.toggle {
+    margin-bottom: 40px;
+    background: white;
+    padding: 7px;
+    max-width: 235px;
+    margin: 0 auto 40px auto;
+    border-radius: 100px;
+    box-shadow: 0px 0px 5px #d8d8d8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.toggle label {
+    margin: 0px;
+    font-size: 15px;
+    cursor: pointer;
+    color: #010101;
+    background: #ffffff;
+    padding: 10px 24px;
+    font-weight: 500;
+    border-radius: 100px;
+}
+
+label.active {
+    background: #5243c2;
+    color: #fff;
+}
+
+.toggle input[type="radio"] {
+    margin-right: 5px;
+}
+
+.pricing-plans {
+    display: flex;
+    justify-content: space-around;
+    gap: 5px;
+}
+
+.plan.pro {
+    border-top: 5px solid #1776FB;
+    margin-top: -16px;
+}
+
+.plan {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 23px;
+    width: 34%;
+    box-shadow: 0 5px 15px rgb(0 0 0 / 8%);
+    transition: transform 0.3s ease;
+}
+
+.plan:hover {
+    transform: translateY(-10px);
+}
+
+.plan h2 {
+    color: #000000;
+    font-size: 30px;
+    margin-bottom: 9px;
+}
+
+.plan .price {
+    color: #1776fc;
+    font-size: 40px;
+    margin: 9px 0;
+    font-weight: 700;
+}
+
+.plan ul {
+    max-width: 186px;
+    list-style: none;
+    margin-bottom: 20px;
+    text-align: left;
+    padding-left: 0;
+    margin: 0 auto;
+}
+
+.plan ul li {
+    font-size: 16px;
+    padding: 6px 0;
+    color: #696969;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 0;
+}
+
+.plan ul li:last-child {
+    border-bottom: none;
+}
+
+.plan .btn {
+    display: inline-block;
+    padding: 13px 20px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 500;
+    margin-top: 20px;
+    background-color: #000000;
+    color: #fff;
+    text-decoration: none;
+    display: block;
+}
+
+.plan.pro a {
+    margin-top: 32px;
+}
+
+.plan .btn.primary {
+    background-color: #1776fc;
+    color: #fff;
+}
+
+.plan .btn.primary:hover {
+    background-color: #FFB500;
+}
+
+@media (max-width: 768px) {
+    .pricing-plans {
+        flex-direction: column;
+    }
+
+    .plan {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-links li {
+        margin: 10px 0;
+    }
+} 
+
+.tab {
+    cursor: pointer;
+    padding: 10px;
+    margin: 0px;
+    font-size: 15px;
+    cursor: pointer;
+    color: #010101;
+    background: #ffffff;
+    padding: 10px 24px;
+    font-weight: 500;
+    border-radius: 100px;
+}
+
+.tab.active {
+    background: #1776fc;
+    color: #fff;
+}
+
+.tab:hover {
+    background-color: #0cb6e0;
+    color: #fff;
+}
+
+.tab-content {
+    margin-left: 20px;
+    margin-right: 20px;
+} */
+
+.tabs {
+    list-style-type: none;
+    border-bottom: 1px solid transparent;
+    max-width: 260px !important;
+    margin: 0 auto 50px auto;
+    box-shadow: 0px 0px 5px #d8d8d8;
+    border-radius: 100px;
+    padding: 8px 8px;
+    background: #fff;
+}

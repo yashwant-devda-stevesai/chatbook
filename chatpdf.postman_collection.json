@@ -1,0 +1,1830 @@
+{
+	"info": {
+		"_postman_id": "2008c5e2-e385-4431-8c65-332ee3567607",
+		"name": "chatpdf",
+		"description": "# 🚀 Get started here\n\nThis template guides you through CRUD operations (GET, POST, PUT, DELETE), variables, and tests.\n\n## 🔖 **How to use this template**\n\n#### **Step 1: Send requests**\n\nRESTful APIs allow you to perform CRUD operations using the POST, GET, PUT, and DELETE HTTP methods.\n\nThis collection contains each of these [request](https://learning.postman.com/docs/sending-requests/requests/) types. Open each request and click \"Send\" to see what happens.\n\n#### **Step 2: View responses**\n\nObserve the response tab for status code (200 OK), response time, and size.\n\n#### **Step 3: Send new Body data**\n\nUpdate or add new data in \"Body\" in the POST request. Typically, Body data is also used in PUT request.\n\n```\n{\n    \"name\": \"Add your name in the body\"\n}\n\n ```\n\n#### **Step 4: Update the variable**\n\nVariables enable you to store and reuse values in Postman. We have created a [variable](https://learning.postman.com/docs/sending-requests/variables/) called `base_url` with the sample request [https://postman-api-learner.glitch.me](https://postman-api-learner.glitch.me). Replace it with your API endpoint to customize this collection.\n\n#### **Step 5: Add tests in the \"Tests\" tab**\n\nTests help you confirm that your API is working as expected. You can write test scripts in JavaScript and view the output in the \"Test Results\" tab.\n\n<img src=\"https://content.pstmn.io/b5f280a7-4b09-48ec-857f-0a7ed99d7ef8/U2NyZWVuc2hvdCAyMDIzLTAzLTI3IGF0IDkuNDcuMjggUE0ucG5n\">\n\n## 💪 Pro tips\n\n- Use folders to group related requests and organize the collection.\n- Add more [scripts](https://learning.postman.com/docs/writing-scripts/intro-to-scripts/) in \"Tests\" to verify if the API works as expected and execute workflows.\n    \n\n## 💡Related templates\n\n[API testing basics](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9a37a28-055b-49cd-8c7e-97494a21eb54&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[API documentation](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9c28f47-1253-44af-a2f3-20dce4da1f18&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[Authorization methods](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=31a9a6ed-4cdf-4ced-984c-d12c9aec1c27&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32170479",
+		"_collection_link": "https://solar-resonance-750078.postman.co/workspace/New-Team-Workspace~90cfac97-16fc-4da6-8c50-19bfe20ea96d/collection/32170479-2008c5e2-e385-4431-8c65-332ee3567607?action=share&source=collection_link&creator=32170479"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "register",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\":\"sample-user\",\n    \"email\":\"user@example.com\",\n    \"password\":\"REPLACE_WITH_STRONG_PASSWORD\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/askpdf/api/auth/register/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"askpdf",
+								"api",
+								"auth",
+								"register",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "register",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\":\"sample-user\",\n    \"email\":\"user@example.com\",\n    \"password\":\"REPLACE_WITH_STRONG_PASSWORD\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://c051-223-236-6-236.ngrok-free.app/askpdf/api/auth/register/",
+									"protocol": "https",
+									"host": [
+										"c051-223-236-6-236",
+										"ngrok-free",
+										"app"
+									],
+									"path": [
+										"askpdf",
+										"api",
+										"auth",
+										"register",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Allow",
+									"value": "POST, OPTIONS"
+								},
+								{
+									"key": "Content-Length",
+									"value": "102"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Cross-Origin-Opener-Policy",
+									"value": "same-origin"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 20 Sep 2024 07:51:15 GMT"
+								},
+								{
+									"key": "Ngrok-Agent-Ips",
+									"value": "223.236.6.236"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "same-origin"
+								},
+								{
+									"key": "Server",
+									"value": "WSGIServer/0.2 CPython/3.10.12"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept, origin"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"User created successfully\",\n    \"error\": \"An OTP has been sent to your email for verification.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\":\"user@example.com\",\n    \"password\":\"REPLACE_WITH_STRONG_PASSWORD\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/askpdf/api/auth/login/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"askpdf",
+								"api",
+								"auth",
+								"login",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "login",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\":\"user@example.com\",\n    \"password\":\"REPLACE_WITH_STRONG_PASSWORD\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://5081-223-236-6-236.ngrok-free.app/askpdf/api/auth/login/",
+									"protocol": "https",
+									"host": [
+										"5081-223-236-6-236",
+										"ngrok-free",
+										"app"
+									],
+									"path": [
+										"askpdf",
+										"api",
+										"auth",
+										"login",
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Allow",
+									"value": "POST, OPTIONS"
+								},
+								{
+									"key": "Content-Length",
+									"value": "586"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Cross-Origin-Opener-Policy",
+									"value": "same-origin"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 20 Sep 2024 12:48:12 GMT"
+								},
+								{
+									"key": "Ngrok-Agent-Ips",
+									"value": "223.236.6.236"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "same-origin"
+								},
+								{
+									"key": "Server",
+									"value": "WSGIServer/0.2 CPython/3.10.12"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept, origin"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"refresh\": \"REPLACE_WITH_REFRESH_TOKEN\",\n    \"access_token\": \"REPLACE_WITH_ACCESS_TOKEN\",\n    \"user\": {\n        \"id\": 1,\n        \"name\": \"sample-user\",\n        \"email\": \"user@example.com\",\n        \"is_verified\": true\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "otp verify",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"krishnammishra.stevesailab@gmail.com\",\r\n    \"otp_code\":\"8477\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://c051-223-236-6-236.ngrok-free.app/askpdf/api/auth/verify-otp/",
+							"protocol": "https",
+							"host": [
+								"c051-223-236-6-236",
+								"ngrok-free",
+								"app"
+							],
+							"path": [
+								"askpdf",
+								"api",
+								"auth",
+								"verify-otp",
+								""
+							],
+							"query": [
+								{
+									"key": "otp_code",
+									"value": "1172",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "dev.hariomkumawat@gmail.com",
+									"disabled": true
+								},
+								{
+									"key": "otp_code",
+									"value": "1172",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "otp verify",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\":\"krishnammishra.stevesailab@gmail.com\",\r\n    \"otp_code\":\"8477\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://c051-223-236-6-236.ngrok-free.app/askpdf/api/auth/verify-otp/",
+									"protocol": "https",
+									"host": [
+										"c051-223-236-6-236",
+										"ngrok-free",
+										"app"
+									],
+									"path": [
+										"askpdf",
+										"api",
+										"auth",
+										"verify-otp",
+										""
+									],
+									"query": [
+										{
+											"key": "otp_code",
+											"value": "1172",
+											"disabled": true
+										},
+										{
+											"key": "email",
+											"value": "dev.hariomkumawat@gmail.com",
+											"disabled": true
+										},
+										{
+											"key": "otp_code",
+											"value": "1172",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Allow",
+									"value": "POST, OPTIONS"
+								},
+								{
+									"key": "Content-Length",
+									"value": "62"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Cross-Origin-Opener-Policy",
+									"value": "same-origin"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 20 Sep 2024 07:55:26 GMT"
+								},
+								{
+									"key": "Ngrok-Agent-Ips",
+									"value": "223.236.6.236"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "same-origin"
+								},
+								{
+									"key": "Server",
+									"value": "WSGIServer/0.2 CPython/3.10.12"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept, origin"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"OTP verified successfully. User is now verified.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "google-signin",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "sub",
+									"value": "dwsfsdfdfkjbwdffdsldfjkbsdf",
+									"type": "text"
+								},
+								{
+									"key": "name",
+									"value": "Hariom kumawat",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "dev.hariomkumawat@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "referral_code",
+									"value": "REFFC588C4E",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "http://18.212.21.87/askpdf/api/auth/google-signin/",
+							"protocol": "http",
+							"host": [
+								"18",
+								"212",
+								"21",
+								"87"
+							],
+							"path": [
+								"askpdf",
+								"api",
+								"auth",
+								"google-signin",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/reset-password/",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\":\"user@example.com\",\n    \"new_password\":\"REPLACE_WITH_STRONG_PASSWORD\",\n    \"confirmPassword\":\"REPLACE_WITH_STRONG_PASSWORD\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/askpdf/api/reset-password/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"askpdf",
+								"api",
+								"reset-password",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "forgot password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\":\"user@example.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://729a-223-236-6-236.ngrok-free.app/askpdf/api/auth/forget-password/",
+							"protocol": "https",
+							"host": [
+								"729a-223-236-6-236",
+								"ngrok-free",
+								"app"
+							],
+							"path": [
+								"askpdf",
+								"api",
+								"auth",
+								"forget-password",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "forgot",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\":\"user@example.com\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://729a-223-236-6-236.ngrok-free.app/askpdf/api/auth/forget-password/",
+									"protocol": "https",
+									"host": [
+										"729a-223-236-6-236",
+										"ngrok-free",
+										"app"
+									],
+									"path": [
+										"askpdf",
+										"api",
+										"auth",
+										"forget-password",
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Allow",
+									"value": "POST, OPTIONS"
+								},
+								{
+									"key": "Content-Length",
+									"value": "45"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Cross-Origin-Opener-Policy",
+									"value": "same-origin"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 20 Sep 2024 12:06:19 GMT"
+								},
+								{
+									"key": "Ngrok-Agent-Ips",
+									"value": "223.236.6.236"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "same-origin"
+								},
+								{
+									"key": "Server",
+									"value": "WSGIServer/0.2 CPython/3.10.12"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept, origin"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"OTP sent to your email address.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "resend-otp",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\":\"user@example.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/askpdf/api/auth/resend-otp/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"askpdf",
+								"api",
+								"auth",
+								"resend-otp",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/get-profile/",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "REPLACE_WITH_ACCESS_TOKEN",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "username",
+									"value": "krishnam sir",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "dev.hariomkumawat@gmail.com",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "first_name",
+									"value": "hari ooo",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "last_name",
+									"value": "ommm",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "avatar",
+									"type": "file",
+									"src": "/home/linuxbean/Pictures/Screenshots/Screenshot from 2024-09-19 15-11-38.png",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/askpdf/api/auth/profile/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"askpdf",
+								"api",
+								"auth",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "subscribed-books",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "REPLACE_WITH_ACCESS_TOKEN",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000//askpdf/api/subscribed-books/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"",
+								"askpdf",
+								"api",
+								"subscribed-books",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "select book",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "book",
+							"value": "vardan",
+							"type": "text",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/askpdf/api/books/by-price/?min_price=0&max_price=100&min_price=1999&max_price=2000",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"askpdf",
+						"api",
+						"books",
+						"by-price",
+						""
+					],
+					"query": [
+						{
+							"key": "book",
+							"value": "cn1",
+							"disabled": true
+						},
+						{
+							"key": "book_id",
+							"value": "49",
+							"disabled": true
+						},
+						{
+							"key": "min_price",
+							"value": "0"
+						},
+						{
+							"key": "max_price",
+							"value": "100"
+						},
+						{
+							"key": "min_price",
+							"value": "1999"
+						},
+						{
+							"key": "max_price",
+							"value": "2000"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "chat",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "language",
+							"value": "english",
+							"type": "text"
+						},
+						{
+							"key": "message",
+							"value": "hello",
+							"type": "text"
+						},
+						{
+							"key": "book_name",
+							"value": "StudyGuide",
+							"type": "text"
+						},
+						{
+							"key": "image_path",
+							"type": "file",
+							"src": "/home/linuxbean/Pictures/Screenshots/Screenshot from 2024-09-13 13-10-50.png",
+							"disabled": true
+						},
+						{
+							"key": "page_no",
+							"value": "107",
+							"type": "text",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "http://18.212.21.87/askpdf/api/chat/",
+					"protocol": "http",
+					"host": [
+						"18",
+						"212",
+						"21",
+						"87"
+					],
+					"path": [
+						"askpdf",
+						"api",
+						"chat",
+						""
+					],
+					"query": [
+						{
+							"key": "page_no",
+							"value": "0",
+							"disabled": true
+						},
+						{
+							"key": "message",
+							"value": "what about the book",
+							"disabled": true
+						},
+						{
+							"key": "image_path",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "chat",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "message",
+									"value": "tell me about the book",
+									"type": "text"
+								},
+								{
+									"key": "image_path",
+									"type": "file",
+									"src": "/home/linuxbean/Downloads/IMG-20240409-WA0115 (2).jpg",
+									"disabled": true
+								},
+								{
+									"key": "page_no",
+									"value": "0",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:7000/askpdf/api/chat/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "7000",
+							"path": [
+								"askpdf",
+								"api",
+								"chat",
+								""
+							],
+							"query": [
+								{
+									"key": "page_no",
+									"value": "0",
+									"disabled": true
+								},
+								{
+									"key": "message",
+									"value": "what about the book",
+									"disabled": true
+								},
+								{
+									"key": "image_path",
+									"value": null,
+									"disabled": true
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "plain",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 11 Sep 2024 12:48:30 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "WSGIServer/0.2 CPython/3.10.12"
+						},
+						{
+							"key": "Content-Type",
+							"value": "text/event-stream"
+						},
+						{
+							"key": "Vary",
+							"value": "Accept, origin"
+						},
+						{
+							"key": "Allow",
+							"value": "GET, POST, OPTIONS"
+						},
+						{
+							"key": "X-Frame-Options",
+							"value": "DENY"
+						},
+						{
+							"key": "X-Content-Type-Options",
+							"value": "nosniff"
+						},
+						{
+							"key": "Referrer-Policy",
+							"value": "same-origin"
+						},
+						{
+							"key": "Cross-Origin-Opener-Policy",
+							"value": "same-origin"
+						},
+						{
+							"key": "ngrok-skip-browser-warning",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "data: \n\ndata: The\n\ndata:  book\n\ndata:  \"\n\ndata: 12\n\ndata:  Months\n\ndata:  to\n\ndata:  $\n\ndata: 1\n\ndata:  Million\n\ndata: \"\n\ndata:  by\n\ndata:  Ryan\n\ndata:  Moran\n\ndata:  is\n\ndata:  designed\n\ndata:  to\n\ndata:  provide\n\ndata:  accurate\n\ndata:  and\n\ndata:  authoritative\n\ndata:  information\n\ndata:  about\n\ndata:  entrepreneurship\n\ndata: .\n\ndata:  It\n\ndata:  aims\n\ndata:  to\n\ndata:  guide\n\ndata:  readers\n\ndata:  on\n\ndata:  how\n\ndata:  to\n\ndata:  achieve\n\ndata:  significant\n\ndata:  financial\n\ndata:  success\n\ndata:  within\n\ndata:  a\n\ndata:  year\n\ndata: .\n\ndata:  The\n\ndata:  content\n\ndata:  emphasizes\n\ndata:  the\n\ndata:  importance\n\ndata:  of\n\ndata:  seeking\n\ndata:  professional\n\ndata:  services\n\ndata:  for\n\ndata:  legal\n\ndata: ,\n\ndata:  accounting\n\ndata: ,\n\ndata:  or\n\ndata:  other\n\ndata:  specialized\n\ndata:  advice\n\ndata: ,\n\ndata:  as\n\ndata:  the\n\ndata:  author\n\ndata:  and\n\ndata:  publisher\n\ndata:  do\n\ndata:  not\n\ndata:  provide\n\ndata:  such\n\ndata:  services\n\ndata: .\n\n\n\ndata: The\n\ndata:  book\n\ndata:  includes\n\ndata:  various\n\ndata:  elements\n\ndata:  such\n\ndata:  as\n\ndata:  a\n\ndata:  conclusion\n\ndata:  titled\n\ndata:  \"\n\ndata: The\n\ndata:  Adventure\n\ndata:  Never\n\ndata:  Ends\n\ndata: ,\"\n\ndata:  an\n\ndata:  index\n\ndata: ,\n\ndata:  and\n\ndata:  information\n\ndata:  about\n\ndata:  the\n\ndata:  author\n\ndata: .\n\ndata:  It\n\ndata:  was\n\ndata:  first\n\ndata:  published\n\ndata:  in\n\ndata:  May\n\ndata:  \n\ndata: 202\n\ndata: 0\n\ndata:  and\n\ndata:  is\n\ndata:  available\n\ndata:  in\n\ndata:  both\n\ndata:  print\n\ndata:  and\n\ndata:  electronic\n\ndata:  formats\n\ndata: .\n\ndata:  The\n\ndata:  publisher\n\ndata:  is\n\ndata:  Ben\n\ndata: Bella\n\ndata:  Books\n\ndata: ,\n\ndata:  Inc\n\ndata: .,\n\ndata:  and\n\ndata:  the\n\ndata:  book\n\ndata:  has\n\ndata:  been\n\ndata:  edited\n\ndata:  and\n\ndata:  designed\n\ndata:  by\n\ndata:  various\n\ndata:  professionals\n\ndata:  to\n\ndata:  ensure\n\ndata:  quality\n\ndata: .\n\n\n\ndata: If\n\ndata:  you\n\ndata:  have\n\ndata:  specific\n\ndata:  questions\n\ndata:  about\n\ndata:  the\n\ndata:  book\n\ndata: 's\n\ndata:  content\n\ndata:  or\n\ndata:  themes\n\ndata: ,\n\ndata:  feel\n\ndata:  free\n\ndata:  to\n\ndata:  ask\n\ndata: !\n\n"
+				}
+			]
+		},
+		{
+			"name": "delete book",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/askpdf/api/delete-book/6/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"askpdf",
+						"api",
+						"delete-book",
+						"6",
+						""
+					],
+					"query": [
+						{
+							"key": "book_id",
+							"value": "47",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/buy-book/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"book_id\": \"6\",\n  \"plan_type\": \"EXAMINER\",\n  \"duration\": \"MONTHLY\"\n//   \"plan_type\": \"LEARNER\",\n//   \"duration\": \"YEARLY\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://d57a-122-168-85-208.ngrok-free.app/askpdf/api/payment/buy-book/",
+					"protocol": "https",
+					"host": [
+						"d57a-122-168-85-208",
+						"ngrok-free",
+						"app"
+					],
+					"path": [
+						"askpdf",
+						"api",
+						"payment",
+						"buy-book",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "upgrade-plan",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"subscription_id\": 1,\n  \"new_plan_type\": \"FREE\",\n  \"new_duration\": \"YEARLY\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:7000/upgrade-plan/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "7000",
+					"path": [
+						"upgrade-plan",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/select-language/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"language\":\"English\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/askpdf/api/select-language/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"askpdf",
+						"api",
+						"select-language",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/upgrade/plan",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"subscription_id\": 5,\n    \"new_plan_type\": \"BASIC\",\n    \"new_duration\":\"MONTHLY\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/askpdf/api/payment/upgrade-plan/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"askpdf",
+						"api",
+						"payment",
+						"upgrade-plan",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "search-books -",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/askpdf/api/book/5/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"askpdf",
+						"api",
+						"book",
+						"5",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/add-book-cart/",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "b5a857be-821c-4561-8abb-24143ec0ab82",
+							"type": "text"
+						},
+						{
+							"key": "book_id",
+							"value": "49ebe2ed-85f9-4838-9af8-b78d45c03a21",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:7000/askpdf/api/add-book-cart/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "7000",
+					"path": [
+						"askpdf",
+						"api",
+						"add-book-cart",
+						""
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "49ebe2ed-85f9-4838-9af8-b78d45c03a21",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/subscription-status",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/askpdf/api/subscription-status/5/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"askpdf",
+						"api",
+						"subscription-status",
+						"5",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "logout/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"refresh_token\": \"REPLACE_WITH_REFRESH_TOKEN\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:7000/askpdf/api/logout/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "7000",
+					"path": [
+						"askpdf",
+						"api",
+						"logout",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://127.0.0.1:8000/askpdf/api/login/",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \n    \"email\":\"ayushtiwari.linuxbean@gmail.com\",\n    \"password\":\"123\"\n\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/askpdf/api/login/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"askpdf",
+						"api",
+						"login",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "change-password/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"old_password\": \"REPLACE_WITH_CURRENT_PASSWORD\",\n    \"new_password\": \"REPLACE_WITH_STRONG_PASSWORD\",\n    \"confirm_new_password\": \"REPLACE_WITH_STRONG_PASSWORD\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/askpdf/api/change-password/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"askpdf",
+						"api",
+						"change-password",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-books -genres/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/askpdf/api/books/genres/?genres=math",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"askpdf",
+						"api",
+						"books",
+						"genres",
+						""
+					],
+					"query": [
+						{
+							"key": "genres",
+							"value": "math"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "get-books -genres/",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/askpdf/api/books/genres/?genres=fiction&genres=story&genres=math",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"askpdf",
+								"api",
+								"books",
+								"genres",
+								""
+							],
+							"query": [
+								{
+									"key": "genres",
+									"value": "fiction"
+								},
+								{
+									"key": "genres",
+									"value": "story"
+								},
+								{
+									"key": "genres",
+									"value": "math"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Tue, 24 Sep 2024 11:20:00 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "WSGIServer/0.2 CPython/3.10.12"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Vary",
+							"value": "Accept, origin"
+						},
+						{
+							"key": "Allow",
+							"value": "GET, HEAD, OPTIONS"
+						},
+						{
+							"key": "X-Frame-Options",
+							"value": "DENY"
+						},
+						{
+							"key": "Content-Length",
+							"value": "173"
+						},
+						{
+							"key": "X-Content-Type-Options",
+							"value": "nosniff"
+						},
+						{
+							"key": "Referrer-Policy",
+							"value": "same-origin"
+						},
+						{
+							"key": "Cross-Origin-Opener-Policy",
+							"value": "same-origin"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 6,\n        \"book_name\": \"hc-verma-concepts-of-physics-2-\",\n        \"genre\": \"math\"\n    },\n    {\n        \"id\": 5,\n        \"book_name\": \"New-HCV _Volume 1\",\n        \"genre\": \"math\"\n    },\n    {\n        \"id\": 4,\n        \"book_name\": \"vardan\",\n        \"genre\": \"story\"\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "/get-books/",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "email",
+							"value": "dev.hariomkumawat@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "123",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://da6f-122-168-85-208.ngrok-free.app/askpdf/api/get-subscribed_books/",
+					"protocol": "https",
+					"host": [
+						"da6f-122-168-85-208",
+						"ngrok-free",
+						"app"
+					],
+					"path": [
+						"askpdf",
+						"api",
+						"get-subscribed_books",
+						""
+					],
+					"query": [
+						{
+							"key": "genres",
+							"value": "story",
+							"disabled": true
+						},
+						{
+							"key": "genres",
+							"value": "math",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "profile/update/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "username",
+							"value": "OM",
+							"type": "text"
+						},
+						{
+							"key": "avatar",
+							"type": "file",
+							"src": "IPyt7BX2Y/Screenshot from 2024-05-01 18-00-47.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://afed-122-168-85-208.ngrok-free.app/askpdf/api/profile/updateUser-image/",
+					"protocol": "https",
+					"host": [
+						"afed-122-168-85-208",
+						"ngrok-free",
+						"app"
+					],
+					"path": [
+						"askpdf",
+						"api",
+						"profile",
+						"updateUser-image",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-books-pagination/?",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/askpdf/api/get-books-pagination/?page=2",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"askpdf",
+						"api",
+						"get-books-pagination",
+						""
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/payment/payment_success/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "REPLACE_WITH_ACCESS_TOKEN",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"bookId\": 9,\n  \"plan_type\": \"EXAMINER\",\n  \"duration\": \"YEARLY\",\n  \"price\": 299.99,\n  \"merchantTransactionId\": \"MTRXREPLACE_WITH_STRONG_PASSWORD9\",\n  \"paymentStatus\": \"SUCCESS\"\n}\n\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://afed-122-168-85-208.ngrok-free.app/askpdf/api/payment/payment_success/",
+					"protocol": "https",
+					"host": [
+						"afed-122-168-85-208",
+						"ngrok-free",
+						"app"
+					],
+					"path": [
+						"askpdf",
+						"api",
+						"payment",
+						"payment_success",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "id",
+			"value": "1"
+		},
+		{
+			"key": "base_url",
+			"value": "https://postman-rest-api-learner.glitch.me/"
+		}
+	]
+}

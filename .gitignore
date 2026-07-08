@@ -1,0 +1,50 @@
+# Django / Python
+*.pyc
+*~
+__pycache__/
+venv/
+env/
+.env
+.env.*
+*.pem
+*.key
+
+# Database
+db.sqlite3
+
+# Logs
+*.log
+app_logs/
+app_log/
+
+# Uploads & User Media
+upload/
+media/
+books/
+extracted_books/
+
+# Machine Learning Models & Large Files
+*.pkl
+book.json
+PG_EMBEDDINGS.txt
+chat_history.txt
+latest_chat_history.json
+latest_context.txt
+transformed_history.txt
+svm_model_embeddings.pkl
+tfidf_vectorizer.pkl
+xgboost_model.pkl
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+desktop.ini
+
+# Static files (optional, depends on if you want to track collected static files)
+staticfiles/
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage

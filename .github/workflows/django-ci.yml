@@ -1,0 +1,154 @@
+name: Django Deployment to AWS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy Django Application to AWS
+    runs-on: ubuntu-latest
+
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      SECRET_KEY: ${{ secrets.SECRET_KEY }}
+      ALLOWED_HOSTS: ${{ secrets.ALLOWED_HOSTS }}
+      CSRF_TRUSTED_ORIGINS: ${{ secrets.CSRF_TRUSTED_ORIGINS }}
+      CORS_ALLOWED_ORIGINS: ${{ secrets.CORS_ALLOWED_ORIGINS }}
+      CORS_ORIGIN_WHITELIST: ${{ secrets.CORS_ORIGIN_WHITELIST }}
+      CONNECTION_STRING: ${{ secrets.CONNECTION_STRING }}
+      PSYCOPG2_CONNECTION_STRING: ${{ secrets.PSYCOPG2_CONNECTION_STRING }}
+      PG_HOST: ${{ secrets.PG_HOST }}
+      PG_DATABASE: ${{ secrets.PG_DATABASE }}
+      USER_NAME: ${{ secrets.PG_USERNAME }}
+      PASSWORD: ${{ secrets.PG_PASSWORD }}
+      PORT: ${{ secrets.PG_PORT }}
+      SENDER_EMAIL_ID: ${{ secrets.SENDER_EMAIL_ID }}
+      SENDER_EMAIL_ID_PASSWORD: ${{ secrets.SENDER_EMAIL_ID_PASSWORD }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_STORAGE_BUCKET_NAME: ${{ secrets.AWS_STORAGE_BUCKET_NAME }}
+      AWS_S3_REGION_NAME: ${{ secrets.AWS_S3_REGION_NAME }}
+      EC2_HOST: ${{ secrets.EC2_HOST }}
+      EC2_USER: ${{ secrets.EC2_USER }}
+      EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install virtualenv
+        virtualenv env
+        source env/bin/activate
+        pip install -r requirements.txt
+
+    - name: Install NLTK and Download Stopwords
+      run: |
+        source env/bin/activate
+        python -c "
+        import nltk
+        nltk.download('stopwords')
+        exit()
+        "
+
+    - name: Verify Database Connection
+      run: |
+        source env/bin/activate
+        python -c "
+        import psycopg2
+        conn = psycopg2.connect('${PSYCOPG2_CONNECTION_STRING}')
+        print('Database connection successful.')
+        conn.close()
+        "
+
+    - name: Run Migrations
+      run: |
+        source env/bin/activate
+        python manage.py migrate
+
+    - name: Collect Static Files
+      run: |
+        source env/bin/activate
+        python manage.py collectstatic --noinput
+
+    - name: Configure AWS CLI
+      run: |
+        sudo apt-get update && sudo apt-get install -y awscli
+        aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
+        aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
+        aws configure set default.region $AWS_S3_REGION_NAME
+
+    # Add SSH key to the runner
+    - name: Install SSH Key
+      run: |
+        mkdir -p ~/.ssh/
+        echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/deploy_key
+        chmod 600 ~/.ssh/deploy_key
+        ssh-keyscan -H ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
+    
+    # Deploy using direct SSH command
+    - name: Deploy to EC2
+      run: |
+        rsync -avz -e "ssh -i ~/.ssh/deploy_key" \
+          --exclude '.git*' \
+          --exclude 'env' \
+          --exclude '__pycache__' \
+          ./ ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}:/home/ubuntu/chatbook/
+
+    # Restart services using SSH
+    # - name: Restart Services
+    #   run: |
+    #     ssh -i ~/.ssh/deploy_key ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} '
+    #       cd /home/ubuntu/chatbook &&
+    #       source env/bin/activate &&
+    #       python3 -m pip install --upgrade pip &&
+    #       python3 -m pip install -r requirements.txt &&
+    #       python3 manage.py migrate &&
+    #       python3 manage.py collectstatic --noinput &&
+    #       sudo systemctl restart chatbook &&
+    #       sudo systemctl reload nginx
+    #     '
+
+    # - name: Deploy Code to EC2
+    #   uses: appleboy/scp-action@master
+    #   with:
+    #     host: ${{ secrets.EC2_HOST }}
+    #     username: ${{ secrets.EC2_USER }}
+    #     key: ${{ secrets.EC2_SSH_KEY }}
+    #     port: 22
+    #     source: "."
+    #     target: "/home/ubuntu/chatbook"
+    
+    # - name: Deploy to EC2
+    #   uses: appleboy/ssh-action@v0.1.3
+    #   env:
+    #     EC2_HOST: ${{ secrets.EC2_HOST }}
+    #     EC2_USER: ${{ secrets.EC2_USER }}
+    #     EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+    #   with:
+    #     host: ${{ env.EC2_HOST }}
+    #     username: ${{ env.EC2_USER }}
+    #     key: ${{ env.EC2_SSH_KEY }}
+    #     script: |
+    #       cd /home/ubuntu/chatbook
+    #       git pull origin main
+    #       source env/bin/activate
+    #       pip install -r requirements.txt
+    #       python manage.py migrate
+    #       python manage.py collectstatic --noinput
+    #       sudo systemctl restart chatbook
+    #       sudo systemctl reload nginx
+
+    - name: Verify Deployment
+      run: |
+        echo "Deployment step completed. Verify manually if needed."
